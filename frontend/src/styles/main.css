@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+body {
+  @apply antialiased text-gray-900 bg-slate-50;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+.glass {
+  @apply backdrop-blur-md bg-white/70 border border-white/20 shadow-xl;
+}
+
+.btn-premium {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform active:scale-95 shadow-lg;
+  background: var(--primary-gradient);
+  @apply text-white hover:shadow-primary-500/25 hover:-translate-y-0.5;
+}
+
+.nav-link-premium {
+  @apply relative px-3 py-2 text-gray-600 font-medium transition-colors hover:text-primary-600;
+}
+
+.nav-link-premium::after {
+  content: '';
+  @apply absolute bottom-0 left-3 right-3 h-0.5 bg-primary-600 scale-x-0 transition-transform duration-300 origin-right;
+}
+
+.nav-link-premium:hover::after {
+  @apply scale-x-100 origin-left;
+}
+
+.input-premium {
+  @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white/50 focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
